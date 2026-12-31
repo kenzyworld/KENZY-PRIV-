@@ -257,6 +257,8 @@
       letter-spacing: 1px;
       text-shadow: 0 6px 24px rgba(0,0,0,0.45);
       margin-bottom: 10px;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
     .sky-subtitle {
       font-family: 'Amiri', serif;
@@ -1434,6 +1436,7 @@
     function showLockScreen() {
       recordHeartbeat();
       isAdminPreview = false;
+      currentSessionId = null;
       try {
         localStorage.removeItem(PASS_STORAGE_KEY);
         sessionStorage.setItem(ADMIN_SESSION_KEY, '0');
@@ -1573,7 +1576,7 @@
         audioNote.textContent = 'الرابط الحالي ليس ملف صوت مباشر (روابط TikTok/YouTube لا تعمل هنا). استخدمي رابط .m4a أو .mp3 أو اختاري الملف من الموبايل.';
         return false;
       }
-      if (audio.src !== DEFAULT_SONG_URL) {
+      if (audio.src !== new URL(DEFAULT_SONG_URL, window.location.href).href) {
         audio.src = DEFAULT_SONG_URL;
         audio.load();
       }
