@@ -257,8 +257,6 @@
       letter-spacing: 1px;
       text-shadow: 0 6px 24px rgba(0,0,0,0.45);
       margin-bottom: 10px;
-      direction: ltr;
-      unicode-bidi: isolate;
     }
     .sky-subtitle {
       font-family: 'Amiri', serif;
@@ -397,7 +395,7 @@
       margin-bottom: 14px;
     }
 
-    /* Extra Message Cards */
+    /* Extra Message Cards (the 4 new spaces) */
     .message-card {
       background: var(--paper);
       border-radius: 28px;
@@ -714,7 +712,7 @@
       cursor: pointer;
     }
 
-    /* Admin floating back button */
+    /* Admin floating back button (only shown when entering site from secret dashboard) */
     #admin-return-btn {
       display: none;
       position: fixed;
@@ -754,8 +752,15 @@
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(255,255,255,0.12);
     }
-    .dash-header h2 { font-size: 1.25rem; color: #ffd6de; }
-    .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dash-header h2 {
+      font-size: 1.25rem;
+      color: #ffd6de;
+    }
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .dash-btn {
       background: rgba(255,255,255,0.1);
       color: #fff;
@@ -783,12 +788,37 @@
       margin-bottom: 14px;
       text-align: right;
     }
-    .dash-card h3 { font-size: 1rem; color: #ffe8a3; margin-bottom: 10px; }
-    .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .dash-stat { background: rgba(0,0,0,0.28); border-radius: 12px; padding: 10px 12px; }
-    .dash-stat span { display: block; font-size: 0.78rem; color: #d6c5c9; }
-    .dash-stat strong { font-size: 0.98rem; color: #fff; }
-    .dash-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+    .dash-card h3 {
+      font-size: 1rem;
+      color: #ffe8a3;
+      margin-bottom: 10px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .dash-stat {
+      background: rgba(0,0,0,0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .dash-stat span {
+      display: block;
+      font-size: 0.78rem;
+      color: #d6c5c9;
+    }
+    .dash-stat strong {
+      font-size: 0.98rem;
+      color: #fff;
+    }
+    .dash-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
     .dash-list li {
       background: rgba(0,0,0,0.24);
       border-radius: 10px;
@@ -798,11 +828,25 @@
       align-items: center;
       gap: 8px;
     }
-    .dash-list .time-badge { color: #ffd6de; font-weight: 700; white-space: nowrap; }
-    .dash-empty { color: #bfa9ae; font-size: 0.88rem; text-align: center; padding: 10px 0; }
-    .dash-note { font-size: 0.8rem; color: #c9b5ba; margin-top: 8px; line-height: 1.6; }
+    .dash-list .time-badge {
+      color: #ffd6de;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dash-empty {
+      color: #bfa9ae;
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .dash-note {
+      font-size: 0.8rem;
+      color: #c9b5ba;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
 
-    /* Living & Interactive Effects */
+    /* === Living & Interactive Effects === */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -815,6 +859,7 @@
       box-shadow: 0 0 8px rgba(231, 138, 156, 0.7);
       transition: width 0.12s linear;
     }
+
     #floating-hearts-layer {
       position: fixed;
       inset: 0;
@@ -822,6 +867,7 @@
       overflow: hidden;
       z-index: 1;
     }
+
     .bg-heart {
       position: absolute;
       bottom: -40px;
@@ -831,12 +877,25 @@
       animation: riseHeart linear forwards;
       filter: drop-shadow(0 2px 6px rgba(143, 29, 44, 0.18));
     }
+
     @keyframes riseHeart {
-      0% { transform: translateY(0) translateX(0) scale(0.7) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.42; }
-      50% { transform: translateY(-48vh) translateX(18px) scale(1.05) rotate(12deg); opacity: 0.35; }
-      100% { transform: translateY(-108vh) translateX(-14px) scale(1.15) rotate(-10deg); opacity: 0; }
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.42;
+      }
+      50% {
+        transform: translateY(-48vh) translateX(18px) scale(1.05) rotate(12deg);
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-14px) scale(1.15) rotate(-10deg);
+        opacity: 0;
+      }
     }
+
     .tap-heart {
       position: fixed;
       pointer-events: none;
@@ -845,26 +904,51 @@
       user-select: none;
       animation: popHeart 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
     @keyframes popHeart {
-      0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -75px))) scale(1.25) rotate(var(--rot, 15deg)); opacity: 0; }
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -75px))) scale(1.25) rotate(var(--rot, 15deg));
+        opacity: 0;
+      }
     }
+
+    /* Fix floating envelopes rotation in lock screen */
     .env-1 { --r: -12deg; }
     .env-2 { --r: 14deg; }
     .env-3 { --r: 9deg; }
     .env-4 { --r: -15deg; }
-    #lock-screen, #main-app, #secret-dashboard { position: relative; z-index: 2; }
+
+    /* Ensure content sits above floating hearts layer */
+    #lock-screen, #main-app, #secret-dashboard {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Smooth scroll reveal for sections */
     .section.reveal-ready {
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .section.reveal-ready.in-view { opacity: 1; transform: translateY(0); }
-    .envelope-heart { animation: softBeat 1.9s ease-in-out infinite; }
+    .section.reveal-ready.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle breathing heartbeat on envelope heart */
+    .envelope-heart {
+      animation: softBeat 1.9s ease-in-out infinite;
+    }
     @keyframes softBeat {
       0%, 100% { transform: scale(1); box-shadow: 0 8px 18px rgba(0,0,0,0.2); }
       50% { transform: scale(1.09); box-shadow: 0 10px 24px rgba(231,138,156,0.45); }
     }
+
+    /* Interactive Love Pulse Button */
     .pulse-widget {
       background: linear-gradient(145deg, var(--paper), #fff4f6);
       border: 1.5px solid rgba(143, 29, 44, 0.14);
@@ -890,13 +974,25 @@
       animation: heartGlow 2.2s ease-in-out infinite;
       margin: 6px 0 12px;
     }
-    .big-heart-btn:active { transform: scale(0.9); }
+    .big-heart-btn:active {
+      transform: scale(0.9);
+    }
     @keyframes heartGlow {
       0%, 100% { transform: scale(1); box-shadow: 0 10px 26px rgba(143,29,44,0.3); }
       50% { transform: scale(1.07); box-shadow: 0 14px 36px rgba(231,138,156,0.55); }
     }
-    .pulse-counter-text { font-size: 0.96rem; color: var(--crimson); font-weight: 700; }
-    .pulse-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .pulse-counter-text {
+      font-size: 0.96rem;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+    .pulse-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Live floating hearts shower button */
     .btn-soft {
       background: var(--rose-light);
       color: var(--crimson);
@@ -910,13 +1006,19 @@
       margin-top: 12px;
       transition: transform 0.2s, background 0.2s;
     }
-    .btn-soft:hover { transform: translateY(-2px); background: #f5c6d0; }
+    .btn-soft:hover {
+      transform: translateY(-2px);
+      background: #f5c6d0;
+    }
   </style>
+
 </head>
 <body>
   <div id="scroll-progress"></div>
   <div id="floating-hearts-layer" aria-hidden="true"></div>
 
+
+  <!-- Admin return button (only visible in preview mode from dashboard) -->
   <button id="admin-return-btn" type="button">🔒 رجوع للوحة السرية</button>
 
   <!-- Lock Screen -->
@@ -953,6 +1055,7 @@
 
   <!-- Main Website -->
   <main id="main-app">
+    <!-- Stage 1 -->
     <header class="sky-hero" data-track-section="واجهة البداية (الألعاب النارية)">
       <canvas id="fireworks-canvas"></canvas>
       <div class="sky-content">
@@ -963,6 +1066,7 @@
       </div>
     </header>
 
+    <!-- Stage 2: Editorial Card & Envelope -->
     <section class="section" id="letter-section" data-track-section="رسالة يناير (الظرف)">
       <div class="photo-frame">
         <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مشهد دافئ لبداية سنة جديدة">
@@ -1012,6 +1116,7 @@
       </div>
     </section>
 
+    <!-- New Section 1 -->
     <section class="section" data-track-section="رسالة: قد إيه غيرتيني ❤️">
       <div class="message-card">
         <div class="en-label">how you changed me</div>
@@ -1028,6 +1133,7 @@
       </div>
     </section>
 
+    <!-- Stage 3: Pick a Card (LOVE) -->
     <section class="section" data-track-section="كروت L O V E">
       <div class="ribbon">In your eyes, I found my forever, Kenzy.</div>
       <div class="en-label">pick a card</div>
@@ -1060,6 +1166,7 @@
       <p class="envelope-caption" id="card-status">اقلبي الكروت واحدة واحدة لـ كنزي</p>
     </section>
 
+    <!-- New Section 2 -->
     <section class="section" data-track-section="رسالة: كل يوم بحبك أكتر 🤍">
       <div class="message-card">
         <div class="en-label">every single day</div>
@@ -1070,6 +1177,7 @@
       </div>
     </section>
 
+    <!-- New Section 3 -->
     <section class="section" data-track-section="رسالة: كل سنة وأنا بحبك ✨">
       <div class="message-card">
         <div class="en-label">every year with you</div>
@@ -1080,6 +1188,7 @@
       </div>
     </section>
 
+    <!-- Stage 5: You & Me Puzzle -->
     <section class="section" data-track-section="بازل: you & kenzy">
       <div class="puzzle-box">
         <div class="en-label">you &amp; kenzy</div>
@@ -1092,6 +1201,7 @@
       </div>
     </section>
 
+    <!-- Memory Section: 2026 Message -->
     <section class="section" data-track-section="رسالة بداية 2026 ❤️">
       <div class="message-card">
         <div class="en-label">from the start of 2026</div>
@@ -1103,7 +1213,7 @@
           معكي سابدأ عامي الجديد كل عام وانتي بقلبي والله يديمك لي بكل سنيني احبك في ختام السنة واحبك في بداية العام الجديد وحتي نهاية العمر
         </p>
         <p>
-          يا اغلي من كل شيء في حياتي يا أروع شعور مرفي حياتي يا اكتر لحظة جعلت العالم كبة يضيء أمامي بمجرد وجودك بحبك بقدر كل لحظة كنتي بعيده عني وكل لحظة كنت اتمني قربك فيها وكل ثانية معكي أحلي وانتي كانك النور الذي يضي دربي انتي مش شخص عادي داخل حياتي انتي السبب في تغيرها للأحسن وانتي الاصنعتي الفرح في قلبي بحبك بصدق وبكل لحظة يزيد حبي لكي اكتر من اي وقت مضي كانت الأيام قبلك مجرد أيام لكن معكي اصبح لها طعم مختلف صار فيها حلاوة كانك الأمان بعد تعب الأيام انتي بداية جديدة لمستقبلي حبي لكي مش مجرد كلمة تقال وهو شعور وإحساس ينبع من اعماق قلبي هو شعور قوي ما تقدر الكلمات توصفة هو حب اكبر من كل شي اكبر من اي كلام ممكن اني اكتبه انتي مش بس شخص أحببته انتي الحياة اللي كنت احتاجها والأمل الاجتي معه انتي حبيبتي ومستحيل اسيبك واستغناء عنك أنا بحبك وبموت فيكي وبعشقك
+          يا اغلي من كل شيء في حياتي يا أروع شعور مرفي حياتي يا اكتر لحظة جعلت العالم كبة يضيء أمامي بمجرد وجودك بحبك بقدر كل لحظة كنتي بعيده عني وكل لحظة كنت اتمني قربك فيها وكل ثانية معكي   احلي وانتي كانك النور الذي يضي دربي انتي مش شخص عادي داخل حياتي انتي السبب في تغيرها للأحسن وانتي الاصنعتي الفرح في قلبي بحبك بصدق وبكل لحظة يزيد حبي لكي اكتر من اي وقت مضي كانت الأيام قبلك مجرد أيام لكن معكي اصبح لها طعم مختلف صار فيها حلاوة كانك الأمان بعد تعب الأيام انتي بداية جديدة لمستقبلي حبي لكي مش مجرد كلمة تقال وهو شعور وإحساس ينبع من اعماق قلبي هو شعور قوي ما تقدر الكلمات توصفة هو حب اكبر من كل شي اكبر من اي كلام ممكن اني اكتبه انتي مش بس شخص أحببته انتي الحياة اللي كنت احتاجها والأمل الاجتي معه انتي حبيبتي ومستحيل اسيبك واستغناء عنك أنا بحبك وبموت فيكي وبعشقك
         </p>
         <p>
           انا بحبك وبموت فيكي وبعشقك يا اجمل أيامي يا ورد حياتي يا قمري يا عمري ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
@@ -1114,6 +1224,7 @@
       </div>
     </section>
 
+    <!-- New Section 5: My Everything -->
     <section class="section" data-track-section="رسالة: انتي الأصل والأساس وكل حاجة مهمة ❤️❤️❤️">
       <div class="message-card">
         <div class="en-label">you are my everything</div>
@@ -1127,6 +1238,7 @@
       </div>
     </section>
 
+    <!-- New Section 4: First Wish in 2027 -->
     <section class="section" data-track-section="رسالة: أول أمنية في 2027 🌟">
       <div class="message-card dark-wish">
         <div class="en-label">my first wish in 2027</div>
@@ -1134,24 +1246,6 @@
         <p>
           أول أمنية في 2027 تفضلي معايا، يا رب السنة الجديدة تبدأ وانتي في حياتي وتفضلي مكملة معايا لآخر العمر، نفسي 2027 تكون أحلى سنة عشناها سوا ونحقق فيها كل حاجة نفسنا فيها وأفضل أشوفك قدامي في كل سنة جديدة وأقول الحمد لله إنك لسه معايا، مش عايز سنة جديدة من غيرك ولا فرحة كاملة وانتي مش جزء منها، انتي مش مجرد حبيبتي انتي الشخص اللي نفسي أكمل معاه كل السنين الجاية <span class="en-inline">You are my favorite person, my safe place, and my forever. I want every new year to begin and end with you by my side.</span> نفسي كل بداية سنة تكون وانتي جنبي وكل نهاية سنة تكون وإحنا لسه لبعض، نفسي نكبر سوا ونعيش تفاصيل كتير سوا ونفتكر الأيام دي ونضحك عليها بعدين، يا رب يحفظك ليا من كل شر ويبعد عننا أي حاجة ممكن تفرقنا ويكتب لنا الخير في كل خطوة جاية ويجمع بينا في بيت واحد قريب يا رب، أنا مش بطلب من 2027 حاجات كتير كل اللي بطلبه إنك تفضلي معايا وتفضلي انتي حبيبتي وأماني وبيتي وتفضلي الشخص اللي قلبي اختاره من غير تردد، سنة جديدة وأنا بحبك أكتر من السنة اللي فاتت ومستني نعيش فيها أجمل ذكرياتنا، كل سنة وانتي أقرب واحدة لقلبي، كل سنة وانتي أجمل نصيب وأحلى قدر، كل سنة وانتي معايا وأنا معاكي، ويا رب كل سنة جاية نبدأها سوا ونفضل لبعض مهما الدنيا اتغيرت، 2027 يا رب تكون سنة حبنا وفرحتنا وتحقيق كل اللي نفسنا فيه وانتي معايا دايما.
         </p>
-      </div>
-
-      <div class="vinyl-box" style="margin-top: 24px;">
-        <div class="en-label">our song — for kenzy</div>
-        <h3 style="font-family: 'Amiri', serif; color: var(--crimson); font-size: 1.55rem; margin-bottom: 6px;">أغنية لعيونك يا كنزي 🎶</h3>
-        <p class="envelope-caption" style="margin-top: 0;">«ظلموكي لما قالوا إن إنتي للقمر شبيه...»</p>
-        <div class="turntable" id="turntable">
-          <div class="tonearm"></div>
-          <div class="vinyl" id="vinyl-disc">
-            <div class="vinyl-label">KENZY<br/>♥</div>
-          </div>
-        </div>
-        <button class="btn-primary" id="vinyl-play-btn" type="button">شغّلي الأغنية</button>
-        <div style="margin-top: 12px;">
-          <label for="audio-file-input" class="btn-soft" style="display: inline-block; cursor: pointer;">اختاري الأغنية من الموبايل (MP3 / M4A)</label>
-          <input id="audio-file-input" type="file" accept="audio/*,video/*" style="display: none;" />
-        </div>
-        <p class="envelope-caption" id="audio-note">جاهزة للتشغيل — أو اختاري ملف الصوت من الموبايل.</p>
       </div>
 
       <div class="pulse-widget" style="margin-top: 24px;">
@@ -1165,360 +1259,346 @@
       <div class="closing-heart">♥</div>
       <p class="quote-ar">يا غرام العام، يا مسك الختام، أهلاً بكِ يا كنزي بالعام الجديد</p>
     </section>
-
-    <audio id="bg-audio" preload="auto" loop playsinline></audio>
   </main>
-
-  <div class="mini-player" id="mini-player">
-    <div class="mini-disc">♪</div>
-    <div class="mini-meta">
-      <strong>أغنية لعيونك يا كنزي</strong>
-      <span id="mini-status">جاهزة للتشغيل</span>
-    </div>
-    <button class="mini-btn" id="mini-toggle" type="button">تشغيل</button>
-  </div>
 
   <!-- Secret Dashboard (1010) -->
   <section id="secret-dashboard">
     <div class="dash-header">
-      <h2>🔒 لوحة المراقبة السرية (1010)</h2>
+      <h2>🔒 اللوحة السرية — سجل الزيارة</h2>
       <div class="dash-actions">
-        <button class="dash-btn primary" id="dash-enter-site" type="button">🌐 دخول للموقع</button>
-        <button class="dash-btn" id="dash-refresh" type="button">تحديث</button>
-        <button class="dash-btn danger" id="dash-clear" type="button">مسح السجل</button>
-        <button class="dash-btn" id="dash-lock" type="button">قفل</button>
+        <button class="dash-btn primary" id="dash-visit-site-btn" type="button">فتح الموقع (بدون حساب وقت)</button>
+        <button class="dash-btn" id="dash-back-btn" type="button">رجوع للقفل</button>
+        <button class="dash-btn danger" id="dash-clear-btn" type="button">مسح السجل</button>
       </div>
     </div>
 
     <div class="dash-card">
-      <h3>ملخص النشاط</h3>
-      <div class="dash-grid">
-        <div class="dash-stat"><span>إجمالي مرات الفتح</span><strong id="stat-opens">0</strong></div>
-        <div class="dash-stat"><span>إجمالي مدة التصفح</span><strong id="stat-duration">0 ثانية</strong></div>
-        <div class="dash-stat"><span>آخر ظهور</span><strong id="stat-last-seen">—</strong></div>
-        <div class="dash-stat"><span>أقصى نسبة نزول</span><strong id="stat-scroll">0%</strong></div>
-      </div>
+      <h3>ملخص الجلسة</h3>
+      <div class="dash-grid" id="dash-summary"></div>
+      <p class="dash-note">ملحوظة: البيانات بتتحفظ على نفس الجهاز والمتصفح (`localStorage`) لأن الملف HTML محلي بدون سيرفر.</p>
     </div>
 
     <div class="dash-card">
-      <h3>معلومات الجهاز والاتصال</h3>
-      <ul class="dash-list" id="device-info-list"></ul>
+      <h3>المدة في كل رسالة / قسم</h3>
+      <ul class="dash-list" id="dash-sections"></ul>
     </div>
 
     <div class="dash-card">
-      <h3>الرسائل والأقسام التي شاهدتها</h3>
-      <ul class="dash-list" id="sections-list"></ul>
+      <h3>الأقسام اللي شافتها ✅</h3>
+      <ul class="dash-list" id="dash-seen"></ul>
     </div>
 
     <div class="dash-card">
-      <h3>سجل النقرات والتفاعلات</h3>
-      <ul class="dash-list" id="clicks-list"></ul>
+      <h3>الأقسام اللي مش شافتها ❌</h3>
+      <ul class="dash-list" id="dash-unseen"></ul>
     </div>
 
     <div class="dash-card">
-      <h3>سجل الجلسات (الدخول والخروج)</h3>
-      <ul class="dash-list" id="sessions-list"></ul>
-      <p class="dash-note">
-        ملاحظة: يتم حفظ البيانات محليًا في هذا المتصفح (localStorage). لمتابعة دخولها من جهاز آخر، اربط الأحداث بقاعدة بيانات خارجية.
-      </p>
+      <h3>سجل الضغطات</h3>
+      <ul class="dash-list" id="dash-clicks"></ul>
     </div>
   </section>
 
   <script>
-    const SECRET_CODE = '1010';
-    const STORAGE_KEY = 'kenzy_tracker_v1';
-    const PASS_STORAGE_KEY = 'kenzy_unlocked_v1';
-    const ADMIN_SESSION_KEY = 'kenzy_admin_mode_v1';
+    const MAIN_PASS = '2027';
+    const SECRET_PASS = '1010';
+    const STORAGE_KEY = 'kenzy_letter_analytics_v1';
 
+    const unlockForm = document.getElementById('unlock-form');
     const lockScreen = document.getElementById('lock-screen');
     const mainApp = document.getElementById('main-app');
-    const dashboard = document.getElementById('secret-dashboard');
+    const secretDashboard = document.getElementById('secret-dashboard');
     const adminReturnBtn = document.getElementById('admin-return-btn');
-    const unlockForm = document.getElementById('unlock-form');
-    const passInput = document.getElementById('pass-input');
-    const lockHint = document.getElementById('lock-hint');
     const mailboxLetter = document.getElementById('mailbox-letter');
+    const lockHint = document.getElementById('lock-hint');
 
-    let currentSessionId = null;
-    let sessionStartTime = null;
-    let lastHeartbeatTime = null;
-    let isAdminPreview = false;
+    let trackingActive = false;
+    let fireworksStarted = false;
+    let sessionTimer = null;
+    let currentVisibleSection = null;
+    let sectionObserver = null;
 
-    function nowFormatted() {
-      return new Date().toLocaleString('ar-EG', {
-        year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-      });
+    function getAllSections() {
+      return Array.from(document.querySelectorAll('[data-track-section]'))
+        .map((el) => el.getAttribute('data-track-section'));
     }
 
-    function formatDuration(sec) {
-      sec = Math.max(0, Math.round(sec));
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      if (m === 0) return s + ' ثانية';
-      return m + ' دقيقة و ' + s + ' ثانية';
-    }
-
-    function getDeviceInfo() {
+    function detectDevice() {
       const ua = navigator.userAgent || '';
-      let os = 'غير معروف';
-      if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS / iPhone';
-      else if (/Android/i.test(ua)) os = 'Android';
-      else if (/Windows/i.test(ua)) os = 'Windows';
-      else if (/Mac/i.test(ua)) os = 'macOS';
-
-      let browser = 'متصفح';
-      if (/CriOS|Chrome/i.test(ua) && !/Edg/i.test(ua)) browser = 'Chrome';
-      else if (/FxiOS|Firefox/i.test(ua)) browser = 'Firefox';
-      else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'Safari';
-
-      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      return {
-        os,
-        browser,
-        screen: `${window.screen.width}×${window.screen.height}`,
-        language: navigator.language || '—',
-        platform: navigator.platform || '—',
-        network: conn ? (conn.effectiveType || 'متصل') : (navigator.onLine ? 'متصل' : 'غير متصل')
-      };
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      const androidMatch = ua.match(/Android\s+([0-9.]+);\s*([^;)]+)/i);
+      if (androidMatch) {
+        return `Android (${androidMatch[2].trim()})`;
+      }
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Macintosh|Mac OS X/i.test(ua)) return 'Mac';
+      if (/Linux/i.test(ua)) return 'Linux';
+      return 'جهاز غير معروف';
     }
 
-    function loadTracker() {
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) return JSON.parse(raw);
       } catch (e) {}
       return {
-        opens: 0,
+        device: detectDevice(),
+        enteredAt: null,
         totalSeconds: 0,
-        lastSeen: null,
-        maxScroll: 0,
-        device: getDeviceInfo(),
-        sections: {},
-        clicks: [],
-        sessions: []
+        sectionsTime: {},
+        seenSections: [],
+        clicks: []
       };
     }
 
-    function saveTracker(data) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    function saveData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
     }
 
-    function startSession() {
-      if (isAdminPreview) return;
-      const data = loadTracker();
-      data.opens += 1;
-      data.lastSeen = nowFormatted();
-      data.device = getDeviceInfo();
-      currentSessionId = 's_' + Date.now();
-      sessionStartTime = Date.now();
-      lastHeartbeatTime = Date.now();
-      data.sessions.unshift({
-        id: currentSessionId,
-        start: data.lastSeen,
-        end: 'نشطة الآن',
-        durationSec: 0
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m} د و ${rem} ث`;
+    }
+
+    function nowTimeStr() {
+      return new Date().toLocaleString('ar-EG', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
       });
-      data.sessions = data.sessions.slice(0, 30);
-      saveTracker(data);
     }
 
-    function recordHeartbeat() {
-      if (isAdminPreview || !currentSessionId || !lastHeartbeatTime) return;
-      const now = Date.now();
-      const deltaSec = Math.min(30, (now - lastHeartbeatTime) / 1000);
-      lastHeartbeatTime = now;
-      if (deltaSec <= 0) return;
+    function recordClick(label) {
+      if (!trackingActive) return;
+      const data = loadData();
+      data.clicks.unshift({ label, time: nowTimeStr() });
+      if (data.clicks.length > 60) data.clicks.pop();
+      saveData(data);
+    }
 
-      const data = loadTracker();
-      data.totalSeconds += deltaSec;
-      data.lastSeen = nowFormatted();
-      const sess = data.sessions.find(s => s.id === currentSessionId);
-      if (sess) {
-        sess.durationSec = Math.round((now - sessionStartTime) / 1000);
-        sess.end = document.hidden ? ('خرج ' + nowFormatted()) : 'نشطة الآن';
+    function startTracking() {
+      if (trackingActive) return;
+      trackingActive = true;
+
+      const data = loadData();
+      data.device = detectDevice();
+      data.enteredAt = nowTimeStr();
+      saveData(data);
+
+      // Observe which section is on screen
+      const trackedSections = document.querySelectorAll('[data-track-section]');
+      if ('IntersectionObserver' in window) {
+        sectionObserver = new IntersectionObserver((entries) => {
+          if (!trackingActive) return;
+          let bestEntry = null;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio) {
+                bestEntry = entry;
+              }
+            }
+          });
+          if (bestEntry) {
+            const name = bestEntry.target.getAttribute('data-track-section');
+            currentVisibleSection = name;
+            const d = loadData();
+            if (!d.seenSections.includes(name)) {
+              d.seenSections.push(name);
+              saveData(d);
+            }
+          }
+        }, { threshold: [0.25, 0.5, 0.75] });
+
+        trackedSections.forEach((el) => sectionObserver.observe(el));
       }
-      saveTracker(data);
+
+      sessionTimer = setInterval(() => {
+        if (!trackingActive || document.hidden) return;
+        const d = loadData();
+        d.totalSeconds = (d.totalSeconds || 0) + 1;
+        if (currentVisibleSection) {
+          d.sectionsTime[currentVisibleSection] = (d.sectionsTime[currentVisibleSection] || 0) + 1;
+        }
+        saveData(d);
+      }, 1000);
     }
 
-    function trackClick(label) {
-      if (isAdminPreview) return;
-      const data = loadTracker();
-      data.lastSeen = nowFormatted();
-      data.clicks.unshift({ label, time: nowFormatted() });
-      data.clicks = data.clicks.slice(0, 60);
-      saveTracker(data);
-    }
-
-    function trackSectionView(name) {
-      if (isAdminPreview) return;
-      const data = loadTracker();
-      data.lastSeen = nowFormatted();
-      if (!data.sections[name]) {
-        data.sections[name] = { count: 0, lastTime: '' };
+    function stopTracking() {
+      trackingActive = false;
+      if (sessionTimer) {
+        clearInterval(sessionTimer);
+        sessionTimer = null;
       }
-      data.sections[name].count += 1;
-      data.sections[name].lastTime = nowFormatted();
-      saveTracker(data);
-    }
-
-    function trackScrollDepth() {
-      if (isAdminPreview || mainApp.style.display === 'none') return;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) return;
-      const pct = Math.min(100, Math.round((window.scrollY / docHeight) * 100));
-      const data = loadTracker();
-      if (pct > (data.maxScroll || 0)) {
-        data.maxScroll = pct;
-        saveTracker(data);
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+        sectionObserver = null;
       }
+      currentVisibleSection = null;
     }
 
     function renderDashboard() {
-      const data = loadTracker();
-      document.getElementById('stat-opens').textContent = data.opens || 0;
-      document.getElementById('stat-duration').textContent = formatDuration(data.totalSeconds || 0);
-      document.getElementById('stat-last-seen').textContent = data.lastSeen || '—';
-      document.getElementById('stat-scroll').textContent = (data.maxScroll || 0) + '%';
-
-      const dev = data.device || getDeviceInfo();
-      document.getElementById('device-info-list').innerHTML = `
-        <li><span>النظام</span><span class="time-badge">${dev.os}</span></li>
-        <li><span>المتصفح</span><span class="time-badge">${dev.browser}</span></li>
-        <li><span>أبعاد الشاشة</span><span class="time-badge">${dev.screen}</span></li>
-        <li><span>اللغة</span><span class="time-badge">${dev.language}</span></li>
-        <li><span>الاتصال</span><span class="time-badge">${dev.network}</span></li>
+      const data = loadData();
+      const summaryEl = document.getElementById('dash-summary');
+      summaryEl.innerHTML = `
+        <div class="dash-stat"><span>نوع الجهاز</span><strong>${data.device || detectDevice()}</strong></div>
+        <div class="dash-stat"><span>وقت الدخول</span><strong>${data.enteredAt || 'لسه مدخلتش'}</strong></div>
+        <div class="dash-stat"><span>المدة الكلية</span><strong>${formatDuration(data.totalSeconds)}</strong></div>
+        <div class="dash-stat"><span>عدد الضغطات</span><strong>${data.clicks.length}</strong></div>
       `;
 
-      const secEntries = Object.entries(data.sections || {});
-      const secList = document.getElementById('sections-list');
-      secList.innerHTML = secEntries.length
-        ? secEntries.map(([name, info]) => `<li><span>${name} (${info.count}×)</span><span class="time-badge">${info.lastTime}</span></li>`).join('')
-        : '<li class="dash-empty">لم يتم تسجيل مشاهدة أقسام بعد</li>';
+      const sectionsEl = document.getElementById('dash-sections');
+      const entries = Object.entries(data.sectionsTime || {});
+      if (!entries.length) {
+        sectionsEl.innerHTML = '<li class="dash-empty">مفيش بيانات لسه</li>';
+      } else {
+        sectionsEl.innerHTML = entries
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, sec]) => `<li><span>${name}</span><span class="time-badge">${formatDuration(sec)}</span></li>`)
+          .join('');
+      }
 
-      const clicksList = document.getElementById('clicks-list');
-      clicksList.innerHTML = (data.clicks && data.clicks.length)
-        ? data.clicks.map(c => `<li><span>${c.label}</span><span class="time-badge">${c.time}</span></li>`).join('')
-        : '<li class="dash-empty">لا توجد نقرات مسجلة بعد</li>';
+      const seenList = data.seenSections || [];
+      const seenEl = document.getElementById('dash-seen');
+      if (!seenList.length) {
+        seenEl.innerHTML = '<li class="dash-empty">مفيش أقسام متسجلة لسه</li>';
+      } else {
+        seenEl.innerHTML = seenList
+          .map((name) => `<li><span>✅ ${name}</span></li>`)
+          .join('');
+      }
 
-      const sessList = document.getElementById('sessions-list');
-      sessList.innerHTML = (data.sessions && data.sessions.length)
-        ? data.sessions.map(s => `<li><span>دخول: ${s.start} — ${s.end}</span><span class="time-badge">${formatDuration(s.durationSec || 0)}</span></li>`).join('')
-        : '<li class="dash-empty">لا توجد جلسات مسجلة بعد</li>';
+      const allSections = getAllSections();
+      const unseenList = allSections.filter((name) => !seenList.includes(name));
+      const unseenEl = document.getElementById('dash-unseen');
+      if (!unseenList.length) {
+        unseenEl.innerHTML = '<li class="dash-empty">شافت كل الأقسام 🎉</li>';
+      } else {
+        unseenEl.innerHTML = unseenList
+          .map((name) => `<li><span>❌ ${name}</span></li>`)
+          .join('');
+      }
+
+      const clicksEl = document.getElementById('dash-clicks');
+      if (!data.clicks || !data.clicks.length) {
+        clicksEl.innerHTML = '<li class="dash-empty">مفيش ضغطات متسجلة لسه</li>';
+      } else {
+        clicksEl.innerHTML = data.clicks
+          .map((c) => `<li><span>${c.label}</span><span class="time-badge">${c.time}</span></li>`)
+          .join('');
+      }
     }
 
-    function showMainSite(fromAdmin = false) {
-      isAdminPreview = fromAdmin;
-      try { sessionStorage.setItem(ADMIN_SESSION_KEY, fromAdmin ? '1' : '0'); } catch (e) {}
+    // Visit site from Secret Dashboard WITHOUT tracking time/clicks
+    document.getElementById('dash-visit-site-btn').addEventListener('click', () => {
+      stopTracking();
+      secretDashboard.style.display = 'none';
       lockScreen.style.display = 'none';
-      dashboard.style.display = 'none';
       mainApp.style.display = 'block';
-      adminReturnBtn.style.display = fromAdmin ? 'block' : 'none';
-      initFireworks();
-      setupObservers();
-      if (!fromAdmin && !currentSessionId) {
-        startSession();
+      adminReturnBtn.style.display = 'block';
+      window.scrollTo(0, 0);
+      if (!fireworksStarted) {
+        startFireworks();
       }
-    }
-
-    function showDashboard() {
-      recordHeartbeat();
-      isAdminPreview = false;
-      try { sessionStorage.setItem(ADMIN_SESSION_KEY, '0'); } catch (e) {}
-      lockScreen.style.display = 'none';
-      mainApp.style.display = 'none';
-      miniPlayer.classList.remove('visible');
-      adminReturnBtn.style.display = 'none';
-      dashboard.style.display = 'block';
-      renderDashboard();
-    }
-
-    function showLockScreen() {
-      recordHeartbeat();
-      isAdminPreview = false;
-      currentSessionId = null;
-      try {
-        localStorage.removeItem(PASS_STORAGE_KEY);
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '0');
-      } catch (e) {}
-      dashboard.style.display = 'none';
-      mainApp.style.display = 'none';
-      miniPlayer.classList.remove('visible');
-      adminReturnBtn.style.display = 'none';
-      lockScreen.style.display = 'flex';
-      passInput.value = '';
-      mailboxLetter.style.transform = 'translateX(-50%) translateY(0)';
-    }
-
-    unlockForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = passInput.value.trim();
-      if (!val) {
-        lockHint.textContent = 'اكتبي أي كلمة حلوة الأول يا كنزي 💕';
-        return;
-      }
-      if (val === SECRET_CODE) {
-        showDashboard();
-        return;
-      }
-      try { localStorage.setItem(PASS_STORAGE_KEY, '1'); } catch (err) {}
-      mailboxLetter.style.transform = 'translateX(-50%) translateY(-38px)';
-      lockHint.textContent = 'أهلاً بكِ يا كنزي... جاري فتح الرسالة ✨';
-      setTimeout(() => showMainSite(false), 450);
     });
 
-    document.getElementById('dash-enter-site').addEventListener('click', () => showMainSite(true));
-    adminReturnBtn.addEventListener('click', showDashboard);
-    document.getElementById('dash-refresh').addEventListener('click', renderDashboard);
-    document.getElementById('dash-clear').addEventListener('click', () => {
+    // Floating return button back to Secret Dashboard
+    adminReturnBtn.addEventListener('click', () => {
+      adminReturnBtn.style.display = 'none';
+      mainApp.style.display = 'none';
+      secretDashboard.style.display = 'block';
+      renderDashboard();
+      window.scrollTo(0, 0);
+    });
+
+    document.getElementById('dash-back-btn').addEventListener('click', () => {
+      stopTracking();
+      adminReturnBtn.style.display = 'none';
+      secretDashboard.style.display = 'none';
+      lockScreen.style.display = 'flex';
+      document.getElementById('pass-input').value = '';
+      lockHint.textContent = 'أي كلمة حلوة بتفتح الرسالة لعيون كنزي ✨';
+    });
+
+    document.getElementById('dash-clear-btn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
       renderDashboard();
     });
-    document.getElementById('dash-lock').addEventListener('click', showLockScreen);
 
-    document.addEventListener('click', (e) => {
-      const tracked = e.target.closest('[data-track-click]');
-      if (tracked) {
-        trackClick(tracked.getAttribute('data-track-click'));
+    unlockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('pass-input').value.trim();
+      if (!val) {
+        lockHint.textContent = 'اكتبي كلمة السر الأول يا كنزي ❤️';
+        return;
       }
+      if (val === SECRET_PASS) {
+        stopTracking();
+        adminReturnBtn.style.display = 'none';
+        lockScreen.style.display = 'none';
+        mainApp.style.display = 'none';
+        secretDashboard.style.display = 'block';
+        renderDashboard();
+        return;
+      }
+      if (val !== MAIN_PASS) {
+        lockHint.textContent = 'كلمة السر غلط، جرّبي تاني ❤️';
+        return;
+      }
+      mailboxLetter.style.transform = 'translate(-50%, -34px)';
+      setTimeout(() => {
+        adminReturnBtn.style.display = 'none';
+        lockScreen.style.display = 'none';
+        mainApp.style.display = 'block';
+        if (!fireworksStarted) {
+          startFireworks();
+        }
+        startTracking();
+      }, 420);
     });
 
-    setInterval(recordHeartbeat, 5000);
-    window.addEventListener('scroll', trackScrollDepth, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      recordHeartbeat();
-      if (!document.hidden && !isAdminPreview && mainApp.style.display !== 'none') {
-        lastHeartbeatTime = Date.now();
-      }
+    // Track scroll pill click
+    document.querySelectorAll('[data-track-click]').forEach((el) => {
+      el.addEventListener('click', () => {
+        recordClick(el.getAttribute('data-track-click'));
+      });
     });
-    window.addEventListener('beforeunload', recordHeartbeat);
 
-    // Envelope
-    const envelopeBtn = document.getElementById('envelope-btn');
+    // Envelope toggle
+    const envBtn = document.getElementById('envelope-btn');
     const letterCard = document.getElementById('letter-card');
-    const envelopeCaption = document.getElementById('envelope-caption');
-    envelopeBtn.addEventListener('click', () => {
-      const isOpen = envelopeBtn.classList.toggle('open');
+    const envCaption = document.getElementById('envelope-caption');
+    envBtn.addEventListener('click', () => {
+      envBtn.classList.toggle('open');
+      const isOpen = envBtn.classList.contains('open');
       letterCard.classList.toggle('visible', isOpen);
-      envelopeCaption.textContent = isOpen ? 'اضغطي لإغلاق الرسالة' : 'اضغطي على الظرف لفتح رسالتك';
-      trackClick(isOpen ? 'فتحت ظرف رسالة يناير' : 'أغلقت ظرف رسالة يناير');
+      envCaption.textContent = isOpen ? 'اضغطي لإغلاق الظرف' : 'اضغطي على الظرف لفتح رسالتك';
+      recordClick(isOpen ? 'فتحت ظرف رسالة يناير' : 'قفلت ظرف رسالة يناير');
     });
 
-    // Pick a Card
+    // Pick a card
     const cards = document.querySelectorAll('.tarot-card');
     const cardStatus = document.getElementById('card-status');
     let flippedCount = 0;
-    cards.forEach(card => {
+    cards.forEach((card) => {
       card.addEventListener('click', () => {
         if (!card.classList.contains('flipped')) {
           card.classList.add('flipped');
           flippedCount++;
-          const letter = card.dataset.letter;
-          const word = card.dataset.word;
-          trackClick(`قلبت كرت حرف ${letter} (${word})`);
-          cardStatus.textContent = flippedCount === cards.length
-            ? 'L · O · V · E — Kenzy, Always My Heart ♥'
-            : `قلبتِ حرف (${letter}) — باقي ${cards.length - flippedCount}`;
+          recordClick(`قلبت كارت: ${card.getAttribute('data-letter')}`);
+          if (flippedCount === cards.length) {
+            cardStatus.textContent = 'L • O • V • E — كل حرف فيهم لـ كنزي ❤️';
+          } else {
+            cardStatus.textContent = `تم قلب ${flippedCount} من ${cards.length} كروت`;
+          }
         }
       });
     });
@@ -1527,143 +1607,35 @@
     const puzzleBtn = document.getElementById('puzzle-btn');
     const puzzleStage = document.getElementById('puzzle-stage');
     const puzzleText = document.getElementById('puzzle-text');
-    let joined = false;
     puzzleBtn.addEventListener('click', () => {
-      joined = !joined;
-      puzzleStage.classList.toggle('joined', joined);
-      puzzleBtn.textContent = joined ? 'اكتملت الصورة ❤️' : 'كمّلي القطع عشان نكمل بعض';
-      puzzleText.textContent = joined ? 'إحنا دايماً لبعض يا كنزي ♥' : 'وكل سنة نكمل بعض يا كنزي';
-      trackClick(joined ? 'أكملت بازل you & kenzy' : 'فصلت بازل you & kenzy');
+      puzzleStage.classList.toggle('joined');
+      const joined = puzzleStage.classList.contains('joined');
+      puzzleBtn.textContent = joined ? 'اكتملت القطع ❤️' : 'كمّلي القطع عشان نكمل بعض';
+      puzzleText.textContent = joined ? 'أنا وكنزي دايماً بنكمل بعض ♥' : 'وكل سنة نكمل بعض يا كنزي';
+      recordClick(joined ? 'ركّبت قطع البازل (you & kenzy)' : 'فصلت قطع البازل');
     });
-
-    // Audio & Vinyl (Direct repo file + clear validation + mobile file fallback)
-    const audio = document.getElementById('bg-audio');
-    const vinylPlayBtn = document.getElementById('vinyl-play-btn');
-    const vinylDisc = document.getElementById('vinyl-disc');
-    const turntable = document.getElementById('turntable');
-    const miniPlayer = document.getElementById('mini-player');
-    const miniToggle = document.getElementById('mini-toggle');
-    const miniStatus = document.getElementById('mini-status');
-    const audioFileInput = document.getElementById('audio-file-input');
-    const audioNote = document.getElementById('audio-note');
-    let objectUrl = null;
-
-    // رابط الأغنية المرفوعة في نفس المستودع (عدّله لو اسم الملف مختلف في GitHub)
-    const DEFAULT_SONG_URL = './2820060475632839344.m4a';
-
-    function isDirectAudioUrl(url) {
-      if (!url) return false;
-      if (url.startsWith('blob:')) return true;
-      try {
-        const parsed = new URL(url, window.location.href);
-        if (!['http:', 'https:', 'file:'].includes(parsed.protocol)) return false;
-        if (/tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com|youtube\.com|youtu\.be/i.test(parsed.hostname)) {
-          return false;
-        }
-        return /\.(mp3|m4a|aac|ogg|wav|flac|webm)(\?.*)?$/i.test(parsed.pathname);
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function applyDefaultSongSource() {
-      if (audio.src && audio.src.startsWith('blob:')) return true;
-      if (!DEFAULT_SONG_URL) {
-        audioNote.textContent = 'لم يتم ضبط رابط صوت مباشر بعد — اختاري ملف الأغنية من الموبايل أو ضعي رابط .m4a/.mp3.';
-        return false;
-      }
-      if (!isDirectAudioUrl(DEFAULT_SONG_URL)) {
-        audioNote.textContent = 'الرابط الحالي ليس ملف صوت مباشر (روابط TikTok/YouTube لا تعمل هنا). استخدمي رابط .m4a أو .mp3 أو اختاري الملف من الموبايل.';
-        return false;
-      }
-      if (audio.src !== new URL(DEFAULT_SONG_URL, window.location.href).href) {
-        audio.src = DEFAULT_SONG_URL;
-        audio.load();
-      }
-      return true;
-    }
-
-    audioFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = URL.createObjectURL(file);
-      audio.src = objectUrl;
-      audio.load();
-      audioNote.textContent = `تم اختيار: ${file.name} — اضغطي شغّلي الأغنية`;
-      trackClick(`اختارت ملف أغنية: ${file.name}`);
-      toggleAudio();
-    });
-
-    function syncAudioUI(playing) {
-      vinylDisc.classList.toggle('playing', playing);
-      turntable.classList.toggle('playing', playing);
-      vinylPlayBtn.textContent = playing ? 'أوقفي الأغنية' : 'شغّلي الأغنية';
-      miniToggle.textContent = playing ? 'إيقاف' : 'تشغيل';
-      miniStatus.textContent = playing ? 'جاري التشغيل...' : 'متوقفة';
-      if (playing) miniPlayer.classList.add('visible');
-    }
-
-    async function toggleAudio() {
-      const ready = applyDefaultSongSource();
-      if (!ready) {
-        miniPlayer.classList.add('visible');
-        miniStatus.textContent = 'الرابط غير صالح أو غير موجود';
-        return;
-      }
-      if (audio.paused) {
-        try {
-          await audio.play();
-          syncAudioUI(true);
-          trackClick('شغّلت الأغنية');
-        } catch (err) {
-          audioNote.textContent = 'تعذر تشغيل الرابط الصوتي — تأكدي من اسم الملف في المستودع أو اختاري الملف من الموبايل.';
-          miniPlayer.classList.add('visible');
-          miniStatus.textContent = 'فشل التشغيل';
-        }
-      } else {
-        audio.pause();
-        syncAudioUI(false);
-        trackClick('أوقفت الأغنية');
-      }
-    }
-
-    audio.addEventListener('error', () => {
-      if (!audio.src) return;
-      syncAudioUI(false);
-      audioNote.textContent = 'الرابط الصوتي غير متاح أو غير مدعوم في المتصفح؛ اختاري الملف من الموبايل.';
-    });
-
-    vinylPlayBtn.addEventListener('click', toggleAudio);
-    miniToggle.addEventListener('click', toggleAudio);
-    audio.addEventListener('play', () => syncAudioUI(true));
-    audio.addEventListener('pause', () => syncAudioUI(false));
-    applyDefaultSongSource();
 
     // Fireworks
-    let fireworksStarted = false;
-    function initFireworks() {
-      if (fireworksStarted) return;
+    function startFireworks() {
       fireworksStarted = true;
       const canvas = document.getElementById('fireworks-canvas');
       const ctx = canvas.getContext('2d');
       let particles = [];
-
       function resize() {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function spawnBurst() {
-        const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
-        const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
-        const colors = ['#ffd29d', '#ff9ebb', '#fff3d6', '#f47c7c'];
+      function burst() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * 0.55 + 40;
+        const colors = ['#ffd6de', '#ffe8a3', '#ff9eb5', '#ffffff'];
         const color = colors[Math.floor(Math.random() * colors.length)];
-        for (let i = 0; i < 26; i++) {
-          const angle = (Math.PI * 2 * i) / 26;
-          const speed = Math.random() * 2.6 + 1.1;
+        for (let i = 0; i < 24; i++) {
+          const angle = (Math.PI * 2 * i) / 24;
+          const speed = Math.random() * 2.6 + 1;
           particles.push({
             x, y,
             vx: Math.cos(angle) * speed,
@@ -1673,9 +1645,8 @@
           });
         }
       }
-
-      spawnBurst();
-      setInterval(spawnBurst, 1300);
+      setInterval(burst, 1100);
+      burst();
 
       function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1684,7 +1655,7 @@
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.03;
-          p.alpha *= 0.97;
+          p.alpha *= 0.965;
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
           ctx.beginPath();
@@ -1697,127 +1668,114 @@
       loop();
     }
 
-    // Section observer
-    function setupObservers() {
-      const sections = document.querySelectorAll('[data-track-section]');
-      const seenOnce = new Set();
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            const name = entry.target.getAttribute('data-track-section');
-            if (name && !seenOnce.has(name)) {
-              seenOnce.add(name);
-              trackSectionView(name);
-            }
-          }
-        });
-      }, { threshold: 0.25 });
-
-      sections.forEach(sec => {
-        sec.classList.add('reveal-ready');
-        observer.observe(sec);
-      });
-    }
-
-    // Floating hearts & tap effects
+    // === Living & Interactive Effects ===
     const heartsLayer = document.getElementById('floating-hearts-layer');
-    const heartChars = ['♥', '♡', '❤', '💕', '✨'];
+    const heartSymbols = ['♥', '❤️', '💗', '💕', '✨'];
 
     function spawnBgHeart() {
       if (!heartsLayer || document.hidden) return;
+      // Don't distract inside secret dashboard
+      if (secretDashboard.style.display === 'block') return;
       const el = document.createElement('span');
       el.className = 'bg-heart';
-      el.textContent = heartChars[Math.floor(Math.random() * 3)];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (14 + Math.random() * 16) + 'px';
-      const dur = 7 + Math.random() * 6;
-      el.style.animationDuration = dur + 's';
+      el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      el.style.left = (Math.random() * 94 + 3) + 'vw';
+      el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      el.style.animationDuration = (Math.random() * 5 + 7) + 's';
       heartsLayer.appendChild(el);
-      setTimeout(() => el.remove(), dur * 1000 + 200);
+      setTimeout(() => el.remove(), 12500);
     }
     setInterval(spawnBgHeart, 950);
-    for (let i = 0; i < 5; i++) setTimeout(spawnBgHeart, i * 250);
+    for (let i = 0; i < 6; i++) setTimeout(spawnBgHeart, i * 250);
 
-    function spawnTapHeart(x, y, char = '♥') {
-      const el = document.createElement('span');
-      el.className = 'tap-heart';
-      el.textContent = char;
-      el.style.left = x + 'px';
-      el.style.top = y + 'px';
-      el.style.color = Math.random() > 0.4 ? '#8f1d2c' : '#e78a9c';
-      el.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px');
-      el.style.setProperty('--dy', (-55 - Math.random() * 55) + 'px');
-      el.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 980);
+    // Tap/click burst of tiny hearts anywhere on the page
+    function burstHeartsAt(x, y, count = 5) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('span');
+        h.className = 'tap-heart';
+        h.textContent = heartSymbols[Math.floor(Math.random() * 4)];
+        h.style.left = x + 'px';
+        h.style.top = y + 'px';
+        h.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        h.style.setProperty('--dx', (Math.random() * 110 - 55) + 'px');
+        h.style.setProperty('--dy', (-Math.random() * 90 - 40) + 'px');
+        h.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 980);
+      }
     }
 
-    document.addEventListener('pointerdown', (e) => {
-      if (dashboard.style.display === 'block') return;
-      if (e.target.closest('button, input, a, label')) return;
-      spawnTapHeart(e.clientX, e.clientY, heartChars[Math.floor(Math.random() * heartChars.length)]);
+    document.addEventListener('click', (e) => {
+      if (secretDashboard.style.display === 'block') return;
+      burstHeartsAt(e.clientX, e.clientY, 4);
     });
 
-    const scrollBar = document.getElementById('scroll-progress');
-    function updateScrollProgress() {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
-      if (scrollBar) scrollBar.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    // Scroll progress bar
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+        scrollProgress.style.width = pct + '%';
+      }
+    }, { passive: true });
 
+    // Smooth scroll reveal for sections
+    const revealSections = document.querySelectorAll('#main-app .section');
+    if ('IntersectionObserver' in window) {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      }, { threshold: 0.12 });
+      revealSections.forEach((sec) => {
+        sec.classList.add('reveal-ready');
+        revealObs.observe(sec);
+      });
+    }
+
+    // Interactive Heart Pulse Button
     const bigHeartBtn = document.getElementById('big-heart-btn');
-    const pulseMsg = document.getElementById('heart-pulse-msg');
-    const pulseCountEl = document.getElementById('heart-pulse-count');
-    const showerBtn = document.getElementById('shower-hearts-btn');
-    let pulseCount = 0;
-    const pulsePhrases = [
-      'وصلت نبضة قلبك لـ كنزي ❤️',
-      'وأنا كمان وحشتيني أكتر ✨',
-      'كل نبضة بتقول: بحبك يا كنزي 💕',
-      'الدنيا منورة بوجودك دايماً 🌸',
-      'أحلى حاجة حصلتلي في 2027 🥹'
+    const heartPulseMsg = document.getElementById('heart-pulse-msg');
+    const heartPulseCount = document.getElementById('heart-pulse-count');
+    const showerHeartsBtn = document.getElementById('shower-hearts-btn');
+    const pulseMessages = [
+      'قلبي بيدق باسمك يا كنزي ❤️',
+      'بحبك أكتر من أي كلام في الدنيا 🥹',
+      'إنتي أحلى صدفة وأجمل قدر 💕',
+      'ربنا يخليكي ليا طول العمر يا كوكي ✨',
+      'كل نبضة هنا لعيون كنزي بس ♥',
+      'وحشتيني أوي أوي 🤍'
     ];
+    let pulseCount = 0;
 
     if (bigHeartBtn) {
       bigHeartBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         pulseCount++;
         const rect = bigHeartBtn.getBoundingClientRect();
-        const cx = e.clientX || (rect.left + rect.width / 2);
-        const cy = e.clientY || (rect.top + rect.height / 2);
-        for (let i = 0; i < 6; i++) {
-          setTimeout(() => spawnTapHeart(cx + (Math.random() * 40 - 20), cy + (Math.random() * 20 - 10), '❤️'), i * 55);
+        burstHeartsAt(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        heartPulseCount.textContent = `عدد النبضات: ${pulseCount}`;
+        heartPulseMsg.textContent = pulseMessages[pulseCount % pulseMessages.length];
+        if (typeof recordClick === 'function') {
+          recordClick(`ضغطت على القلب الكبير (النبضة رقم ${pulseCount})`);
         }
-        pulseMsg.textContent = pulsePhrases[pulseCount % pulsePhrases.length];
-        pulseCountEl.textContent = `عدد النبضات: ${pulseCount}`;
-        trackClick(`ضغطت قلب الحب (نبضة #${pulseCount})`);
       });
     }
 
-    if (showerBtn) {
-      showerBtn.addEventListener('click', () => {
+    if (showerHeartsBtn) {
+      showerHeartsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
         for (let i = 0; i < 22; i++) {
-          setTimeout(() => {
-            spawnTapHeart(Math.random() * window.innerWidth, window.innerHeight * (0.45 + Math.random() * 0.45), heartChars[i % heartChars.length]);
-          }, i * 65);
+          setTimeout(spawnBgHeart, i * 90);
         }
-        trackClick('شغّلت مطر القلوب');
+        if (typeof recordClick === 'function') {
+          recordClick('ضغطت زر: مطّر قلوب لـ كنزي');
+        }
       });
     }
-
-    // Restore state on load
-    (function restoreState() {
-      let adminMode = false;
-      let unlocked = false;
-      try {
-        adminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-        unlocked = localStorage.getItem(PASS_STORAGE_KEY) === '1';
-      } catch (e) {}
-
-      if (adminMode) showMainSite(true);
-      else if (unlocked) showMainSite(false);
-    })();
   </script>
 </body>
 </html>
