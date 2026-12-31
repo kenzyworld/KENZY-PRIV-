@@ -1146,10 +1146,10 @@
         </div>
         <button class="btn-primary" id="vinyl-play-btn" type="button">شغّلي الأغنية</button>
         <div style="margin-top: 12px;">
-          <label for="audio-file-input" class="btn-soft" style="display: inline-block; cursor: pointer;">اختاري الأغنية من الموبايل (MP3 / MOV)</label>
+          <label for="audio-file-input" class="btn-soft" style="display: inline-block; cursor: pointer;">اختاري الأغنية من الموبايل (MP3 / M4A)</label>
           <input id="audio-file-input" type="file" accept="audio/*,video/*" style="display: none;" />
         </div>
-        <p class="envelope-caption" id="audio-note">لو الملف مش جنب الـ HTML، اضغطي «اختاري الأغنية من الموبايل» واختاري ملف الأغنية مباشرة.</p>
+        <p class="envelope-caption" id="audio-note">جاهزة للتشغيل — أو اختاري ملف الصوت من الموبايل.</p>
       </div>
 
       <div class="pulse-widget" style="margin-top: 24px;">
@@ -1533,7 +1533,7 @@
       trackClick(joined ? 'أكملت بازل you & kenzy' : 'فصلت بازل you & kenzy');
     });
 
-    // Audio & Vinyl
+    // Audio & Vinyl (Direct repo file + clear validation + mobile file fallback)
     const audio = document.getElementById('bg-audio');
     const vinylPlayBtn = document.getElementById('vinyl-play-btn');
     const vinylDisc = document.getElementById('vinyl-disc');
@@ -1544,6 +1544,41 @@
     const audioFileInput = document.getElementById('audio-file-input');
     const audioNote = document.getElementById('audio-note');
     let objectUrl = null;
+
+    // رابط الأغنية المرفوعة في نفس المستودع (عدّله لو اسم الملف مختلف في GitHub)
+    const DEFAULT_SONG_URL = './2820060475632839344.m4a';
+
+    function isDirectAudioUrl(url) {
+      if (!url) return false;
+      if (url.startsWith('blob:')) return true;
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (!['http:', 'https:', 'file:'].includes(parsed.protocol)) return false;
+        if (/tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com|youtube\.com|youtu\.be/i.test(parsed.hostname)) {
+          return false;
+        }
+        return /\.(mp3|m4a|aac|ogg|wav|flac|webm)(\?.*)?$/i.test(parsed.pathname);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyDefaultSongSource() {
+      if (audio.src && audio.src.startsWith('blob:')) return true;
+      if (!DEFAULT_SONG_URL) {
+        audioNote.textContent = 'لم يتم ضبط رابط صوت مباشر بعد — اختاري ملف الأغنية من الموبايل أو ضعي رابط .m4a/.mp3.';
+        return false;
+      }
+      if (!isDirectAudioUrl(DEFAULT_SONG_URL)) {
+        audioNote.textContent = 'الرابط الحالي ليس ملف صوت مباشر (روابط TikTok/YouTube لا تعمل هنا). استخدمي رابط .m4a أو .mp3 أو اختاري الملف من الموبايل.';
+        return false;
+      }
+      if (audio.src !== DEFAULT_SONG_URL) {
+        audio.src = DEFAULT_SONG_URL;
+        audio.load();
+      }
+      return true;
+    }
 
     audioFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -1567,10 +1602,10 @@
     }
 
     async function toggleAudio() {
-      if (!audio.src) {
-        audioNote.textContent = 'اختاري ملف الأغنية الأول من «اختاري الأغنية من الموبايل».';
+      const ready = applyDefaultSongSource();
+      if (!ready) {
         miniPlayer.classList.add('visible');
-        miniStatus.textContent = 'اختاري ملف الأغنية أولاً';
+        miniStatus.textContent = 'الرابط غير صالح أو غير موجود';
         return;
       }
       if (audio.paused) {
@@ -1579,7 +1614,9 @@
           syncAudioUI(true);
           trackClick('شغّلت الأغنية');
         } catch (err) {
-          audioNote.textContent = 'تعذر التشغيل تلقائياً — جرّبي الضغط مرة أخرى.';
+          audioNote.textContent = 'تعذر تشغيل الرابط الصوتي — تأكدي من اسم الملف في المستودع أو اختاري الملف من الموبايل.';
+          miniPlayer.classList.add('visible');
+          miniStatus.textContent = 'فشل التشغيل';
         }
       } else {
         audio.pause();
@@ -1588,10 +1625,17 @@
       }
     }
 
+    audio.addEventListener('error', () => {
+      if (!audio.src) return;
+      syncAudioUI(false);
+      audioNote.textContent = 'الرابط الصوتي غير متاح أو غير مدعوم في المتصفح؛ اختاري الملف من الموبايل.';
+    });
+
     vinylPlayBtn.addEventListener('click', toggleAudio);
     miniToggle.addEventListener('click', toggleAudio);
     audio.addEventListener('play', () => syncAudioUI(true));
     audio.addEventListener('pause', () => syncAudioUI(false));
+    applyDefaultSongSource();
 
     // Fireworks
     let fireworksStarted = false;
